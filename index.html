@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Panel de facturación · Demostración</title>
+<meta name="description" content="Demostración de un panel de facturación con datos ficticios.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e8f1f9);--mut:light-dark(#51637a,#9db2c7);--sky:light-dark(#4fb3e8,#14415f);--line:light-dark(#d5dfe8,#24384e);--soft:light-dark(#eef7fc,#12243a);--or:#ff7a1a;--ort:light-dark(#b04a00,#ffa15c);--btn:light-dark(#10223a,#e8f1f9);--btnt:light-dark(#fff,#0b1726);--gris:light-dark(#a9b8c6,#5a7088);--k1:light-dark(#4fb3e8,#4596c4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,5vw,46px);max-width:20ch;text-wrap:balance}h2{font-size:24px}h3{font-size:18px}
+p{margin:0}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:var(--sky)}
+nav{display:flex;gap:4px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav a{flex:none;padding:10px 14px;border-radius:8px;color:inherit;text-decoration:none;font-weight:500}
+nav a[aria-current]{background:var(--btn);color:var(--btnt)}
+.top{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;padding-top:16px;font-size:14px}
+main{padding-block:28px 64px}
+section[hidden]{display:none}
+button,select,input,textarea{font:inherit;color:inherit;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:9px 13px}
+input,textarea,select{width:100%;border-color:var(--gris)}textarea{min-height:110px;resize:vertical;line-height:1.5}
+button{cursor:pointer;font-weight:500}button.p{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+label{display:grid;gap:5px;font-size:14px;font-weight:500}
+.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.fila>label{flex:1 1 170px}
+.sep{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:16px}
+.mut{color:var(--mut)}.pq{font-size:14px}
+.cifras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-block:24px 30px}
+.cifras b{display:block;font:600 clamp(20px,2.7vw,32px)/1.1 Outfit,Inter,sans-serif;white-space:nowrap}
+.cifras span{font-size:14px}
+.dos{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:44px}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:44px}
+.mes{display:grid;grid-template-columns:92px minmax(0,1fr) 104px;gap:12px;align-items:center;margin-top:14px;font-size:14px}
+.barra{display:flex;gap:2px;height:38px}.barra i{display:block;border-radius:2px}
+.k1{background:var(--k1)}.k2{background:var(--gris)}.k3{background:var(--or)}
+.ley{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:12px}.ley i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px}
+.h{display:grid;grid-template-columns:minmax(0,1fr) auto;font-size:14px;gap:3px 10px;margin-top:12px}.h i{grid-column:1/-1;height:10px;border-radius:2px;min-width:2px}
+.lista{list-style:none;margin:12px 0 0;padding:0}.lista li{border-top:1px solid var(--line);padding:12px 0;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.lista li>div{flex:1}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font-size:13px;font-weight:500;color:var(--mut);padding:8px 10px}
+td{padding:11px 10px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+td.d,th.d{text-align:right}tbody tr.v{cursor:pointer}tbody tr.v:hover{background:var(--soft)}
+.lk{border:0;background:none;padding:0;min-height:0;text-align:left;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--gris)}
+.et{display:inline-block;padding:2px 9px;border-radius:6px;font-size:13px;font-weight:500;background:var(--soft);white-space:nowrap}
+.et.mal{background:var(--or);color:#10223a}.et.ok{background:var(--sky);color:var(--ink)}
+.aviso{background:var(--soft);border-radius:10px;padding:14px 16px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}.aviso>p{flex:1 1 300px}
+.aviso.f{background:var(--or);color:#10223a}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button[aria-pressed=true]{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+.pie{position:sticky;bottom:0;background:var(--bg);border-top:2px solid var(--ink);padding:12px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:8px}
+dialog{border:0;border-radius:14px;padding:0;width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0007}
+dialog::backdrop{background:#0b1726a8}
+.dc{padding:20px;display:grid;gap:16px}.dh{position:sticky;top:0;background:var(--sky);padding:14px 20px;display:flex;justify-content:space-between;gap:12px;align-items:center;z-index:1}
+.dh button{background:none;border-color:currentColor}
+.hoja{background:#fff;color:#1e2630;border:1px solid var(--line);font-size:14px}
+.hoja>div{padding:14px 16px}.hoja .a{background:#0f2444;color:#fff;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.hoja dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0}.hoja dt{color:#5f6c7d}.hoja dd{margin:0;overflow-wrap:anywhere}
+.hoja .t{display:grid;gap:4px;justify-items:end;border-top:1px solid #cdd7e6}.hoja .t b{font-size:18px}
+.chk{width:22px;height:22px;min-height:0;accent-color:var(--ink);flex:none}
+.cu{white-space:pre-wrap;overflow-wrap:anywhere}
+#toast{position:fixed;inset:auto;margin:0;border:0;width:max-content;left:50%;bottom:92px;translate:-50% 0;background:var(--btn);color:var(--btnt);padding:12px 18px;border-radius:10px;max-width:calc(100vw - 32px);z-index:9}
+#toast:empty{display:none}
+.eje{border-top:1px solid var(--line);padding:16px 0}.eje>summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}.eje>summary::before{content:"▸";transition:rotate .15s}.eje[open]>summary::before{rotate:90deg}.eje>summary>strong{flex:1 1 210px}.eje .cifras{padding-block:16px 6px}.eje .cifras b{font-size:24px}
+a{color:inherit}a.bt{background:var(--btn);color:var(--btnt);padding:11px 16px;border-radius:8px;font-weight:500;text-decoration:none}
+footer{border-top:1px solid var(--line);padding-block:18px 32px;font-size:14px;color:var(--mut)}
+@media(max-width:760px){.dos,.tres{grid-template-columns:minmax(0,1fr);gap:32px}.cifras{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}.cifras b{font-size:23px}.mes{grid-template-columns:78px minmax(0,1fr) 86px;gap:8px}.oc{display:none}td,th{padding-inline:6px}table{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<div class="top"><strong id="negocio">Panel de facturación</strong><span id="fecha">Cargando datos…</span></div>
+<nav aria-label="Secciones"><a href="#resumen">Resumen</a><a href="#facturas">Facturas</a><a href="#clientes">Clientes</a><a href="#correos">Correos</a><a href="#ejecuciones">Ejecuciones</a></nav>
+<div id="portada"></div>
+</div></header>
+<main class="w">
+<div id="avisos"></div>
+<section id="v-resumen"></section>
+<section id="v-facturas" hidden>
+ <div class="sep"><h2>Facturas</h2><p class="mut" id="f-n"></p></div>
+ <div class="fila"><label>Buscar<input id="f-q" type="search" placeholder="Cliente, código, DNI o número"></label><label>Mes<select id="f-mes"></select></label><label>Pago<select id="f-est"><option value="">Todos</option><option>Vencida</option><option>Por vencer</option><option>Pagada</option></select></label><label>Revisión<select id="f-rev"><option value="">Todas</option><option value="mal">Con errores</option><option value="OK">Correctas</option></select></label></div>
+ <div id="f-tabla"></div>
+</section>
+<section id="v-clientes" hidden>
+ <div class="sep"><h2>Clientes</h2><p class="mut" id="c-n"></p></div>
+ <div class="fila"><label>Buscar<input id="c-q" type="search" placeholder="Nombre, código o DNI"></label><label>Mostrar<select id="c-ver"><option value="deuda">Con deuda</option><option value="susp">Suspendidos</option><option value="">Todos</option></select></label><label>Plan<select id="c-plan"></select></label></div>
+ <div id="c-tabla"></div>
+</section>
+<section id="v-correos" hidden>
+ <div class="sep"><h2>Correos por Gmail</h2><div class="seg" id="m-seg"></div></div>
+ <div class="aviso" style="align-items:end"><label style="flex:1 1 280px">Su correo para las pruebas<input id="g-correo" type="email" autocomplete="email" placeholder="nombre@gmail.com"></label><p class="pq" id="g-nota" style="flex:1 1 260px"></p></div>
+ <div id="m-cont"></div>
+</section>
+<section id="v-ejecuciones" hidden></section>
+</main>
+<footer class="w">Demostración. Los clientes son ficticios y las facturas son muestras sin valor tributario.</footer>
+<dialog id="dlg" aria-labelledby="dlg-t"></dialog>
+<div id="toast" role="status" popover="manual"></div>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S=c=>(c<0?'-':'')+'S/\u00a0'+(Math.abs(c||0)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const F=d=>d?d.split('-').reverse().join('/'):'';
+const MES='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' ');
+const M=p=>{const n=MES[p.slice(5)-1];return n[0].toUpperCase()+n.slice(1)+' '+p.slice(0,4)};
+const pl=(n,a,b)=>n.toLocaleString('en-US')+' '+(n===1?a:b);
+const norm=x=>String(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const GR={vencidas:'Facturas vencidas','por-vencer':'Por vencer',mes:'Factura del mes'};
+let R,FA,CO,CL={};
+const Z={vista:'',f:{q:'',mes:'',est:'',rev:'',n:50},c:{q:'',ver:'deuda',plan:'',n:50},g:'vencidas',nm:40,ed:{}};
+const toast=t=>{const e=$('#toast');e.textContent=t;try{e.hidePopover();e.showPopover()}catch{}clearTimeout(toast.t);toast.t=setTimeout(()=>$('#toast').textContent='',5000)};
+const datos={};
+const trae=n=>datos[n]??=fetch('datos/'+n,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(e=>{delete datos[n];throw e});
+
+// ---------- Resumen ----------
+function resumen(){
+ const v=R.vistas[Z.vista]||R.vistas[R.mes.slice(0,5)+'Q'+Math.ceil(R.mes.slice(5)/3)]||Object.values(R.vistas)[0],k=v.kpis;
+ $('#portada').innerHTML=`<div class="fila" style="justify-content:space-between;padding-top:14px"><h1>${k.vencido?`${pl(k.clientes_con_deuda,'cliente debe','clientes deben')} ${E(S(k.vencido))}`:'No hay deuda vencida'}</h1><label style="flex:0 1 230px">Periodo<select id="r-per">${Object.entries(R.vistas).map(([i,x])=>`<option value="${E(i)}"${x===v?' selected':''}>${E(x.nombre[0].toUpperCase()+x.nombre.slice(1))}</option>`).join('')}</select></label></div>
+ <div class="cifras">${[[k.facturado,'Facturado, '+pl(k.facturas,'factura','facturas')],[k.cobrado,'Cobrado, '+(k.cobranza*100).toFixed(1)+' %'],[k.por_vencer,'Por vencer'],[k.mora_critica,'Mora de más de '+R.config.mora_critica_dias+' días']].map(([n,t])=>`<div><b>${E(S(n))}</b><span>${E(t)}</span></div>`).join('')}</div>`;
+ const mx=Math.max(...v.meses.map(x=>x[1]+x[2]+x[3]),1),malas=FA.filter((f,i,l)=>f.r&&v.meses.some(x=>x[0]===f.p)&&l.findIndex(x=>x.r&&x.c===f.c&&x.p===f.p)===i),fal=R.faltantes.filter(f=>v.meses.some(x=>x[0]===f.periodo));
+ const h=(t,d,c)=>{const m=Math.max(...d.map(x=>x[1]),1);return `<div><h3>${t}</h3>${d.length?d.map(([n,x])=>`<div class="h"><span>${E(n)}</span><span>${E(S(x))}</span><i class="${c}" style="width:${x/m*100}%"></i></div>`).join(''):'<p class="mut">Sin deuda.</p>'}</div>`};
+ $('#v-resumen').innerHTML=`<div class="dos"><div><h2>Cobranza por mes</h2>${v.meses.map(([p,...x])=>`<div class="mes"><span>${E(M(p).split(' ')[0])}</span><div class="barra" role="img" aria-label="Pagado ${E(S(x[0]))}, por vencer ${E(S(x[1]))}, vencido ${E(S(x[2]))}">${x.map((n,i)=>n?`<i class="k${i+1}" style="width:${n/mx*100}%"></i>`:'').join('')}</div><span>${E(S(x[0]+x[1]+x[2]))}</span></div>`).join('')}
+ <div class="ley"><span><i class="k1"></i>Pagado</span><span><i class="k2"></i>Por vencer</span><span><i class="k3"></i>Vencido</span></div>
+ <div style="margin-top:36px"><h3>Comprobación de la deuda</h3><p style="margin-top:8px">Excel de clientes: ${E(S(R.cartera.excel))}. Facturas vencidas de todos los meses: ${E(S(R.cartera.facturas))}. ${R.cartera.diferencias.length?'Diferencias: '+R.cartera.diferencias.slice(0,8).map(d=>`${E(d.nombre)} (${E(d.motivo[0].toLowerCase()+d.motivo.slice(1))})`).join('; ')+'.':'Coinciden.'}</p></div></div>
+ <div><div class="sep" style="margin:0"><h2>Por atender</h2>${malas.length+fal.length?'<button data-ir="errores">Ver errores</button>':''}</div>
+ <ul class="lista">${malas.length+fal.length?[...malas.slice(0,6).map(f=>`<li><div><button class="lk" data-fac="${E(f.a)}|${E(f.p)}">${E(CL[f.c]?.n||f.c||f.a)}</button><p class="pq mut">${E(f.m.join('. '))}</p></div></li>`),...fal.slice(0,4).map(f=>`<li><div><strong>${E(f.nombre)}</strong><p class="pq mut">Falta la factura de ${E(M(f.periodo))}</p></div></li>`)].join(''):'<li>Todas las facturas coinciden con el Excel.</li>'}</ul></div></div>
+ <div class="tres">${h('Facturado por plan',v.planes,'k1')}${h('Vencido por antigüedad',v.antiguedad,'k3')}${h('Distritos con más deuda',v.distritos,'k3')}</div>`;
+}
+
+// ---------- Facturas ----------
+const rev=f=>f.r==='CRÍTICO'?'<span class="et mal">Con error</span>':f.r?'<span class="et">Por revisar</span>':'<span class="et">Correcta</span>';
+const pago=f=>f.e==='Vencida'?`<span class="et mal">Vencida, ${f.d} d</span>`:f.e==='Pagada'?'<span class="et ok">Pagada</span>':`<span class="et">${E(f.e||'Sin dato')}</span>`;
+const mas=(t,n,q)=>t>n?`<button data-mas="${q}" style="margin-top:14px">Mostrar más (${t-n})</button>`:'';
+function facturas(){
+ const z=Z.f,q=norm(z.q.trim()),l=FA.filter(f=>(!z.mes||f.p===z.mes)&&(!z.est||f.e===z.est)&&(!z.rev||(z.rev==='mal'?f.r:!f.r))&&(!q||norm(`${CL[f.c]?.n} ${f.nom||''} ${f.c} ${CL[f.c]?.dni} ${f.n}`).includes(q)));
+ $('#f-n').textContent=pl(l.length,'factura','facturas')+', '+S(l.reduce((a,f)=>a+(f.t||0),0));
+ $('#f-tabla').innerHTML=l.length?`<table style="margin-top:14px"><thead><tr><th>Cliente</th><th class="oc">Número</th><th class="oc">Vence</th><th>Pago</th><th class="oc">Revisión</th><th class="d">Total</th></tr></thead><tbody>${l.slice(0,z.n).map(f=>`<tr class="v" data-fac="${E(f.a)}|${E(f.p)}"><td><button class="lk">${E(CL[f.c]?.n||f.c||f.a)}</button><div class="pq mut">${E(f.c)}, ${E(M(f.p).toLowerCase())}</div></td><td class="oc">${E(f.n)}</td><td class="oc">${E(F(f.v))}</td><td>${pago(f)}</td><td class="oc">${rev(f)}</td><td class="d">${E(S(f.t))}</td></tr>`).join('')}</tbody></table>${mas(l.length,z.n,'f')}`:'<p style="margin-top:20px">Ninguna factura coincide con la búsqueda.</p>';
+}
+const abre=(t,h)=>{const d=$('#dlg');d.innerHTML=`<div class="dh"><h3 id="dlg-t">${E(t)}</h3><button data-cierra>Cerrar</button></div><div class="dc">${h}</div>`;if(!d.open)d.showModal();d.scrollTop=0};
+function factura(a,p){
+ const f=FA.find(x=>x.a===a&&x.p===p);if(!f)return;const c=CL[f.c]||{},nom=f.nom??c.n,dni=f.dni??c.dni,plan=f.plan??c.plan;
+ abre('Factura '+(f.n||f.a),`<div class="seg">${pago(f)}${rev(f)}</div>${f.m?`<div class="aviso${f.r==='CRÍTICO'?' f':''}" style="margin:0"><p>${E(f.m.join('. '))}.</p></div>`:''}
+ <div class="hoja"><div class="a"><b>${E(R.config.negocio)}</b><span>Factura, muestra<br><b>${E(f.n)}</b></span></div><div><dl><dt>Cliente</dt><dd>${E(nom)}</dd><dt>DNI</dt><dd>${E(dni)}</dd><dt>Código</dt><dd>${E(f.c)}</dd><dt>Dirección</dt><dd>${E([c.dir,c.dis].filter(Boolean).join(', '))}</dd><dt>Plan</dt><dd>${E(plan)}</dd><dt>Periodo</dt><dd>${E(M(f.p))}</dd><dt>Vence</dt><dd>${E(F(f.v))}</dd></dl></div><div class="t"><span>Valor de venta: ${E(S(f.b))}</span><span>IGV: ${E(S(f.i))}</span><b>Total: ${E(S(f.t))}</b></div></div>
+ <p class="pq mut">Contenido leído del PDF. Muestra sin valor tributario.</p>
+ <div class="fila"><button class="p" data-baja="pdf|${f.g}|${E(f.p+'/'+f.a)}">Descargar PDF</button>${c.c?`<button data-cli="${E(c.c)}">Ver cliente</button>`:''}</div>`);
+}
+
+// ---------- Clientes ----------
+function clientes(){
+ const z=Z.c,q=norm(z.q.trim()),l=R.clientes.filter(c=>(z.ver==='deuda'?c.deuda>0:z.ver==='susp'?c.s==='Suspendido':1)&&(!z.plan||c.plan===z.plan)&&(!q||norm(`${c.n} ${c.c} ${c.dni}`).includes(q))).sort((a,b)=>b.deuda-a.deuda||a.c.localeCompare(b.c));
+ $('#c-n').textContent=pl(l.length,'cliente','clientes')+', deuda de '+S(l.reduce((a,c)=>a+c.deuda,0));
+ $('#c-tabla').innerHTML=l.length?`<table style="margin-top:14px"><thead><tr><th>Cliente</th><th class="oc">Plan</th><th class="oc">Próximo vencimiento</th><th>Servicio</th><th class="d">Deuda</th></tr></thead><tbody>${l.slice(0,z.n).map(c=>`<tr class="v" data-cli="${E(c.c)}"><td><button class="lk">${E(c.n)}</button><div class="pq mut">${E(c.c)}, ${E(c.dis)}</div></td><td class="oc">${E(c.plan)}, ${E(S(c.pr))}</td><td class="oc">${E(F(c.v))}</td><td><span class="et${c.s==='Suspendido'?' mal':''}">${E(c.s)}</span></td><td class="d">${E(S(c.deuda))}</td></tr>`).join('')}</tbody></table>${mas(l.length,z.n,'c')}`:'<p style="margin-top:20px">Ningún cliente coincide con la búsqueda.</p>';
+}
+function cliente(id){
+ const c=CL[id];if(!c)return;const l=FA.filter(f=>f.c===id).sort((a,b)=>b.p.localeCompare(a.p)),av=CO?.vencidas.correos.find(x=>x.c===id);
+ abre(c.n,`<p>${E(c.c)}, DNI ${E(c.dni)}. ${E(c.dir)}, ${E(c.dis)}.<br>Plan ${E(c.plan)} de ${E(c.mb)} Mbps, ${E(S(c.pr))} al mes. Servicio ${E(c.s.toLowerCase())}.<br>${c.mail?'Correo: '+E(c.mail)+(/@example\./.test(c.mail)?' (ficticio)':''):'Sin correo'}</p>
+ <div><span class="mut pq">Deuda según el Excel</span><div class="num" style="font-size:32px">${E(S(c.deuda))}</div></div>
+ <ul class="lista" style="margin:0">${l.map(f=>`<li><div><button class="lk" data-fac="${E(f.a)}|${E(f.p)}">${E(M(f.p))}</button><p class="pq mut">Vence ${E(F(f.v))}${f.r?', con error':''}</p></div>${pago(f)}<span>${E(S(f.t))}</span></li>`).join('')}</ul>
+ <div class="fila">${av?`<button class="p" data-ver="${E(av.k)}">Ver correo de cobranza</button><button data-baja="cta||${E(id)}">Descargar estado de cuenta</button>`:''}</div>`);
+}
+
+// ---------- Correos: el texto se abre en su Gmail y usted lo envía ----------
+// Su correo y las marcas se guardan solo en este navegador.
+const CAJA='panel-facturas-demo';
+const G=(()=>{try{return {correo:'',hechos:{},...JSON.parse(localStorage.getItem(CAJA)||'{}')}}catch{return {correo:'',hechos:{}}}})();
+const recuerda=()=>{try{localStorage.setItem(CAJA,JSON.stringify(G))}catch{}};
+const valido=x=>/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/.test(x)&&!/@(.+\.)?example\.(com|org|net)$|\.(example|invalid|test)$/i.test(x);
+const texto=x=>({s:Z.ed[x.k]?.s??x.s,b:Z.ed[x.k]?.b??x.b});
+const NOM={abierto:'Abierto en Gmail',enviado:'Enviado'};
+const u=encodeURIComponent;
+const enlace=t=>`https://mail.google.com/mail/?view=cm&fs=1&to=${u(G.correo)}&su=${u(t.s)}&body=${u(t.b)}`;
+const otra=t=>`mailto:${u(G.correo).replace('%40','@')}?subject=${u(t.s)}&body=${u(t.b.replace(/\n/g,'\r\n'))}`;
+function correos(){
+ $('#m-seg').innerHTML=Object.entries(GR).map(([g,n])=>`<button data-g="${g}" aria-pressed="${g===Z.g}">${n} (${CO?CO[g].correos.length:'…'})</button>`).join('');
+ if(!CO){$('#m-cont').innerHTML='<p>Cargando correos…</p>';return}
+ const {correos:l,fuera}=CO[Z.g];
+ $('#m-cont').innerHTML=`${fuera.length?`<details class="aviso" style="display:block"><summary>${pl(fuera.length,'cliente queda','clientes quedan')} fuera por seguridad</summary><ul class="lista">${fuera.map(x=>`<li><div><strong>${E(x.nombre)}</strong><p class="pq">${E(x.motivo)}</p></div></li>`).join('')}</ul></details>`:''}
+ ${l.length?`<ul class="lista">${l.slice(0,Z.nm).map(x=>{const e=G.hechos[x.k];return `<li><div><button class="lk" data-ver="${E(x.k)}">${E(CL[x.c]?.n||x.c)}</button><p class="pq mut">${E(texto(x).s)}</p></div>${e?`<span class="et${e==='enviado'?' ok':''}">${NOM[e]}</span>`:''}<span class="oc">${E(S(x.t))}</span><button data-ver="${E(x.k)}" aria-label="Preparar el correo de ${E(CL[x.c]?.n)}">Preparar</button></li>`}).join('')}</ul>${mas(l.length,Z.nm,'m')}`:'<p style="margin-top:20px">No hay correos de este tipo.</p>'}`;
+}
+const busca=k=>{for(const g in CO){const x=CO[g].correos.find(y=>y.k===k);if(x)return x}};
+function abrir(x){
+ const t=texto(x),ok=valido(G.correo),largo=enlace(t).length>7500;
+ $('#e-abrir').innerHTML=ok&&!largo?`<a class="bt" data-abre="${E(x.k)}" href="${E(enlace(t))}" target="_blank" rel="noopener noreferrer">Abrir en Gmail</a><a data-abre="${E(x.k)}" href="${E(otra(t))}">Usar otra aplicación de correo</a>`:`<p>${largo?'El mensaje es muy largo para abrirlo en Gmail. Acórtelo un poco.':'Primero escriba su correo de prueba en la sección Correos.'}</p>`;
+}
+function correo(k){
+ const x=busca(k);if(!x)return;const t=texto(x),e=G.hechos[k],adj=[...(k.split(':')[1]==='vencidas'?[['cta||'+x.c,'Estado de cuenta']]:[]),...x.f.map(f=>['pdf|'+FA.find(y=>y.p+'/'+y.a===f)?.g+'|'+f,'Factura de '+M(f.slice(0,7)).toLowerCase()])];
+ abre(CL[x.c]?.n||x.c,`<p>Para: <strong>${E(G.correo||'su correo de prueba')}</strong>${e?`. ${NOM[e]}`:''}</p>
+ <label>Asunto<input id="e-s" value="${E(t.s)}" data-k="${E(k)}"></label><label>Mensaje<textarea id="e-b" rows="11">${E(t.b)}</textarea></label>
+ <div><h3>1. Descargue los adjuntos</h3><div class="fila" style="margin-top:8px">${adj.map(([a,n])=>`<button data-baja="${E(a)}">${E(n)}</button>`).join('')}</div></div>
+ <div><h3>2. Abra el correo</h3><div class="fila" id="e-abrir" style="margin-top:8px;align-items:center"></div></div>
+ <div><h3>3. Adjunte los PDF y envíe</h3><p class="mut" style="margin:6px 0 10px">Esta página no puede adjuntar archivos ni saber si usted envió el correo.</p><div class="fila"><button data-marca="${E(k)}">${e==='enviado'?'Quitar la marca':'Marcar como enviado'}</button>${Z.ed[k]?`<button data-orig="${E(k)}">Volver al texto original</button>`:''}</div></div>`);
+ abrir(x);
+}
+
+// ---------- Ejecuciones automáticas de GitHub Actions ----------
+const cuando=x=>new Date(x).toLocaleString('es-PE',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',hour12:false}).replace(/^./,l=>l.toUpperCase());
+const ETE={completa:['ok','Completa'],parcial:['mal','Incompleta'],fallo:['mal','Falló']};
+const cifrasEje=l=>`<div class="cifras">${l.map(([n,t])=>`<div><b>${E(n)}</b><span>${E(t)}</span></div>`).join('')}</div>`;
+let EJ=[];
+function ejecuciones(){
+ const [,due,repo]=(location.host+location.pathname).match(/^([\w-]+)\.github\.io\/([\w.-]*)/)||[];
+ $('#v-ejecuciones').innerHTML=`<div class="sep"><h2>Ejecuciones automáticas</h2>${due?`<a href="https://github.com/${due}/${repo||due+'.github.io'}/actions" target="_blank" rel="noopener">Ver en GitHub</a>`:''}</div>
+ <p style="max-width:70ch;margin-bottom:18px">GitHub revisa las facturas cada mañana y renueva esta página, sin ninguna computadora encendida. No envía correos.</p>
+ ${EJ.length?EJ.map((o,i)=>{const [c,n]=ETE[o.estado]||['',o.estado];return `<details class="eje"${i?'':' open'}><summary><strong>${E(cuando(o.inicio))}</strong><span class="mut pq">${o.origen==='manual'?'Iniciada a mano':'Automática'}</span><span class="et ${c}">${E(n)}</span></summary>${o.estado==='fallo'?`<p style="margin-top:12px">${E(o.nota||'No se pudo completar.')} La página conserva los datos anteriores.</p>`:cifrasEje([[o.facturas,'Facturas revisadas'],[o.con_error,'Clientes con error'],[S(o.vencido),'Deuda vencida'],[o.avisos,'Avisos listos para preparar']])}</details>`}).join(''):'<div class="aviso"><p>Aún no hay ejecuciones. La primera aparece cuando GitHub termina de publicar la página.</p></div>'}`;
+}
+
+// ---------- Navegación y eventos ----------
+const V=['resumen','facturas','clientes','correos','ejecuciones'],PINTA={resumen,facturas,clientes,correos,ejecuciones};
+const activa=()=>V.find(x=>!$('#v-'+x).hidden),pinta=()=>{if(R)PINTA[activa()]()};
+function ruta(){
+ const v=V.includes(location.hash.slice(1))?location.hash.slice(1):'resumen';
+ V.forEach(x=>$('#v-'+x).hidden=x!==v);$$('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ $('#portada').hidden=v!=='resumen';pinta();
+}
+async function baja(q){
+ const [t,g,n]=q.split('|');
+ try{
+  const b=t==='cta'?(await trae('cuentas.json'))[n]:(await trae(`pdf-${g.padStart(2,'0')}.json`))[n];if(!b)throw 0;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([Uint8Array.from(atob(b),c=>c.charCodeAt(0))],{type:'application/pdf'}));a.download=t==='cta'?`Estado-de-cuenta_${n}.pdf`:n.split('/').pop();a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);
+ }catch{toast('No se pudo descargar el PDF. Revise su conexión y repita.')}
+}
+addEventListener('click',ev=>{
+ const t=ev.target.closest('[data-cierra],[data-baja],[data-fac],[data-cli],[data-ver],[data-mas],[data-ir],[data-g],[data-abre],[data-marca],[data-orig]');if(!t)return;const d=t.dataset;
+ if('cierra' in d)$('#dlg').close();
+ else if(d.baja)baja(d.baja);
+ else if(d.fac){const [a,p]=d.fac.split('|');factura(a,p)}
+ else if(d.cli)cliente(d.cli);
+ else if(d.ver)correo(d.ver);
+ else if(d.mas){if(d.mas==='m')Z.nm+=60;else Z[d.mas].n+=100;pinta()}
+ else if(d.ir){Object.assign(Z.f,{q:'',mes:'',est:'',rev:'mal',n:50});filtros();location.hash='facturas'}
+ else if(d.g){Z.g=d.g;Z.nm=40;correos()}
+ else if(d.abre){if(G.hechos[d.abre]!=='enviado')G.hechos[d.abre]='abierto';recuerda()}
+ else if(d.marca){if(G.hechos[d.marca]==='enviado')delete G.hechos[d.marca];else G.hechos[d.marca]='enviado';recuerda();$('#dlg').close()}
+ else if(d.orig){delete Z.ed[d.orig];correo(d.orig)}
+});
+$('#dlg').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
+$('#dlg').addEventListener('close',()=>{if(activa()==='correos')correos()});
+const filtros=()=>{for(const [a,b] of [['f-q',Z.f.q],['f-mes',Z.f.mes],['f-est',Z.f.est],['f-rev',Z.f.rev],['c-q',Z.c.q],['c-ver',Z.c.ver],['c-plan',Z.c.plan]])$('#'+a).value=b};
+const estadoCorreo=()=>{$('#g-nota').textContent=!G.correo?'Escriba su propio correo. Se guarda solo en este navegador.':valido(G.correo)?'Todos los correos se preparan para esta dirección.':'Revise la dirección: no parece un correo válido.'};
+addEventListener('input',e=>{
+ const t=e.target,i=t.id;
+ if(/^[fc]-/.test(i)){const [a,b]=i.split('-');Z[a][b]=t.value;Z[a].n=50;clearTimeout(filtros.t);filtros.t=setTimeout(pinta,120)}
+ else if(i==='r-per'){Z.vista=t.value;resumen();$('#r-per').focus()}
+ else if(i==='g-correo'){G.correo=t.value.trim();recuerda();estadoCorreo()}
+ else if(i==='e-s'||i==='e-b'){const x=busca($('#e-s').dataset.k),n={s:$('#e-s').value,b:$('#e-b').value};if(n.s===x.s&&n.b===x.b)delete Z.ed[x.k];else Z.ed[x.k]=n;abrir(x)}
+});
+addEventListener('hashchange',()=>{ruta();scrollTo(0,0)});
+(async()=>{
+ try{[R,FA,CO]=await Promise.all(['resumen.json','facturas.json','correos.json'].map(trae))}
+ catch{$('#fecha').textContent='';$('#avisos').innerHTML=`<div class="aviso f"><p>${location.protocol==='file:'?'Para verla en su computadora, abra el archivo «probar.bat».':'No se pudieron cargar los datos. Recargue la página.'}</p></div>`;return}
+ R.clientes.forEach(c=>CL[c.c]=c);
+ $('#negocio').textContent=R.config.negocio;$('#fecha').textContent='Datos ficticios al '+F(R.hoy);
+ $('#f-mes').innerHTML='<option value="">Todos</option>'+[...new Set(FA.map(f=>f.p))].sort().reverse().map(p=>`<option value="${E(p)}">${E(M(p))}</option>`).join('');
+ $('#c-plan').innerHTML='<option value="">Todos</option>'+[...new Set(R.clientes.map(c=>c.plan))].sort().map(p=>`<option>${E(p)}</option>`).join('');
+ fetch('datos/ejecuciones.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(l=>{EJ=l;if(activa()==='ejecuciones')pinta()},()=>{});
+ $('#g-correo').value=G.correo;estadoCorreo();filtros();ruta();
+})();
+}
+</script>
+</body>
+</html>

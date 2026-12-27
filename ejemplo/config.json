@@ -1,0 +1,13 @@
+{
+  "negocio": "Internet Demo",
+  "ruc": "",
+  "direccion": "Av. Ejemplo 123",
+  "contacto": "",
+  "como_pagar": "",
+  "clientes": "ejemplo/clientes.xlsx",
+  "igv": 0.18,
+  "mora_critica_dias": 60,
+  "aviso_dias": 5,
+  "modo": "prueba",
+  "correo_prueba": ""
+}

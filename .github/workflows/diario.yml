@@ -1,0 +1,59 @@
+name: Ejecución diaria
+
+on:
+  schedule:
+    - cron: "7 7 * * *" # todos los días a las 7:07 a. m., hora de Lima
+      timezone: "America/Lima"
+  workflow_dispatch: # botón «Run workflow», para ejecutarla a mano
+  push:
+    branches: [main]
+
+permissions:
+  contents: write # guardar el historial
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pagina
+  cancel-in-progress: false
+
+jobs:
+  ejecutar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Revisar las facturas y renovar los datos
+        id: revisar
+        continue-on-error: true
+        run: python automatico.py
+      - name: Guardar el historial
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datos/ejecuciones.json
+          git commit -m "Ejecución automática" || exit 0
+          git pull --rebase --autostash
+          git push
+      - name: Preparar la página
+        run: |
+          mkdir publico
+          cp -r index.html datos publico/
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: publico
+      - name: Publicar
+        id: publicar
+        uses: actions/deploy-pages@v5
+      - name: Avisar si la revisión falló
+        if: steps.revisar.outcome == 'failure'
+        run: exit 1
