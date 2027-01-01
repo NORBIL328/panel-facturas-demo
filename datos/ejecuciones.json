@@ -1,4 +1,5 @@
 [
+{"inicio": "2027-01-01T14:45:45-05:00", "origen": "automatica", "estado": "completa", "facturas": 240, "con_error": 5, "vencido": 38960, "avisos": 3},
 {"inicio": "2026-12-31T14:47:17-05:00", "origen": "automatica", "estado": "completa", "facturas": 240, "con_error": 6, "vencido": 191820, "avisos": 9},
 {"inicio": "2026-12-30T18:34:54-05:00", "origen": "automatica", "estado": "completa", "facturas": 240, "con_error": 6, "vencido": 183830, "avisos": 8},
 {"inicio": "2026-12-29T14:53:49-05:00", "origen": "automatica", "estado": "completa", "facturas": 240, "con_error": 6, "vencido": 173840, "avisos": 7},
